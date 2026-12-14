@@ -45,7 +45,7 @@ p { margin: 0 0 14px; }
 .brand { display: flex; align-items: center; gap: 10px; color: var(--ink); text-decoration: none; font-weight: 800; font-size: 19px; }
 .brand img { width: 34px; height: 34px; border-radius: 9px; }
 .nav { display: flex; gap: 6px; margin-left: auto; }
-.nav a { color: var(--ink-2); text-decoration: none; font-weight: 600; font-size: 15px; padding: 7px 12px; border-radius: 999px; }
+.nav a { white-space: nowrap; color: var(--ink-2); text-decoration: none; font-weight: 600; font-size: 15px; padding: 7px 12px; border-radius: 999px; }
 .nav a:hover { background: #fff; color: var(--ink); }
 .nav a[aria-current="page"] { background: var(--ink); color: #fff; }
 
@@ -138,6 +138,17 @@ section.alt { background: #fff; border-top: 1px solid var(--line); border-bottom
 .list { padding-left: 20px; }
 .list li { margin-bottom: 8px; }
 
+/* --- play page --------------------------------------------------------------- */
+
+.store { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; padding: 28px; }
+.store h2 { margin-bottom: 4px; }
+.store p { margin-bottom: 16px; }
+.store-icon { width: 64px; height: 64px; border-radius: 15px; margin-bottom: 14px; }
+.store .btn { margin-top: auto; }
+.store.muted .store-icon { filter: grayscale(0.6); opacity: 0.75; }
+.btn.disabled { background: var(--line); color: var(--ink-3); box-shadow: none; cursor: default; }
+.btn.disabled:hover { transform: none; }
+
 /* --- prose pages (support, privacy) --------------------------------------- */
 
 .prose { padding: 48px 0 72px; }
@@ -165,7 +176,7 @@ details.q > :last-child { margin-bottom: 16px; }
 .foot { border-top: 1px solid var(--line); background: #fff; padding: 30px 0 40px; color: var(--ink-3); font-size: 15px; }
 .foot .wrap { display: flex; flex-wrap: wrap; gap: 14px 28px; align-items: center; }
 .foot nav { display: flex; gap: 18px; margin-left: auto; }
-.foot a { color: var(--ink-2); text-decoration: none; font-weight: 600; }
+.foot a { white-space: nowrap; color: var(--ink-2); text-decoration: none; font-weight: 600; }
 .foot a:hover { color: var(--ink); }
 
 /* --- small screens ---------------------------------------------------------- */
@@ -180,8 +191,13 @@ details.q > :last-child { margin-bottom: 16px; }
   body { font-size: 16px; }
   .top .wrap { height: auto; padding-top: 10px; padding-bottom: 10px; flex-wrap: wrap; gap: 8px; }
   .nav { margin-left: 0; width: 100%; }
-  .nav a { padding: 6px 10px; font-size: 14px; }
+  .nav { gap: 2px; overflow-x: auto; }
+  .nav a { padding: 6px 9px; font-size: 14px; }
+  .foot nav { flex-wrap: wrap; gap: 10px 16px; }
   .grid.three, .grid.two { grid-template-columns: 1fr; }
   section { padding: 48px 0; }
   .foot nav { margin-left: 0; }
+}
+@media (max-width: 380px) {
+  .nav a { padding: 6px 6px; font-size: 13px; }
 }
