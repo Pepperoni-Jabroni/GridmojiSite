@@ -106,6 +106,14 @@ html, body { margin: 0; background: #F2F2F7; position: fixed; inset: 0; overflow
 </style>
 <script>
 (function () {
+  // Draw at no more than 2x. iPhones are 3x, which made every frame and
+  // every glyph image 2.25x the memory, and iOS reloads (then gives up on)
+  // a page that uses too much. Text and emoji still look sharp at 2x.
+  try {
+    if ((window.devicePixelRatio || 1) > 2) {
+      Object.defineProperty(window, 'devicePixelRatio', { get: function () { return 2; }, configurable: true });
+    }
+  } catch (e) {}
   var want = 'width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover';
   var m = document.querySelector('meta[name=viewport]');
   if (!m) { m = document.createElement('meta'); m.name = 'viewport'; document.head.appendChild(m); }
@@ -145,7 +153,7 @@ html, body { margin: 0; background: #F2F2F7; position: fixed; inset: 0; overflow
 
 		<script src="index.js"></script>
 		<script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":false,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":24427976,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4,"serviceWorker":"index.service.worker.js"};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":false,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":24429640,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4,"serviceWorker":"index.service.worker.js"};
 const GODOT_THREADS_ENABLED = false;
 const engine = new Engine(GODOT_CONFIG);
 
