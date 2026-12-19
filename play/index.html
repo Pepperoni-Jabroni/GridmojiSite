@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Play · Gridmoji</title>
-<meta name="description" content="Get Gridmoji: available now on itch.io, coming soon to the App Store.">
+<meta name="description" content="Play Gridmoji free in your browser, add it to your home screen, or get it on itch.io. Coming soon to the App Store.">
 <meta property="og:title" content="Play Gridmoji">
-<meta property="og:description" content="Available now on itch.io. Coming soon to the App Store.">
+<meta property="og:description" content="Play free in your browser, add it to your home screen, or get it on itch.io.">
 <meta property="og:image" content="../assets/og.jpg">
 <meta name="theme-color" content="#7E8EEC">
 <link rel="icon" href="../assets/icon-32.png">
@@ -33,12 +33,55 @@
     <div class="tiles"></div>
     <div class="wrap">
       <h1>Play Gridmoji</h1>
-      <p class="tag">Available now on itch.io. Coming soon to the App Store.</p>
+      <p class="tag">Play free in your browser, right now. Or get it on itch.io.</p>
     </div>
   </div>
 
+  <section class="browser-play">
+    <div class="wrap">
+      <p class="kicker">Play in your browser</p>
+      <h2>No download, no account</h2>
+      <p class="sub">Gridmoji runs right in your browser. The first visit downloads up to 60 MB; after that it opens instantly and works offline. Add it to your home screen or dock and it opens full screen, like an app.</p>
+
+      <div class="grid two builds">
+        <div class="card store build" data-build="mobile">
+          <span class="build-glyph" aria-hidden="true">📱</span>
+          <p class="kicker">For phones</p>
+          <h2>Phone version</h2>
+          <p>Portrait, made for one thumb. For iPhone and Android.</p>
+          <a class="btn dark" href="mobile_pwa/">Play on phone</a>
+        </div>
+        <div class="card store build" data-build="desktop">
+          <span class="build-glyph" aria-hidden="true">💻</span>
+          <p class="kicker">For computers and tablets</p>
+          <h2>Desktop and tablet version</h2>
+          <p>Uses the whole window on big screens. For Mac, Windows, Linux and iPad.</p>
+          <a class="btn dark" href="desktop_pwa/">Play on computer</a>
+        </div>
+      </div>
+
+      <h3 class="install-title">Add it to your home screen</h3>
+      <div class="grid three install">
+        <div class="card" data-os="ios">
+          <p class="kicker">iPhone and iPad</p>
+          <p>Open the game in <b>Safari</b>, tap <b>Share</b> <span aria-hidden="true">⬆️</span>, then <b>Add to Home Screen</b>.</p>
+        </div>
+        <div class="card" data-os="android">
+          <p class="kicker">Android</p>
+          <p>Open the game in <b>Chrome</b>, tap the <b>⋮</b> menu, then <b>Add to Home screen</b> or <b>Install app</b>.</p>
+        </div>
+        <div class="card" data-os="desktop">
+          <p class="kicker">Computer</p>
+          <p>In <b>Chrome</b> or <b>Edge</b>, click the install icon at the right of the address bar. In <b>Safari</b> on a Mac, choose <b>File → Add to Dock</b>.</p>
+        </div>
+      </div>
+      <p class="sub note">Your progress is saved in that browser on that device. Deleting the home-screen app or clearing site data deletes it too, so use <b>Back Up Progress</b> in Settings to keep a copy. Haptics aren't available in iPhone browsers.</p>
+    </div>
+  </section>
+
   <section>
     <div class="wrap">
+      <p class="kicker">Download</p>
       <div class="grid two stores">
         <div class="card store">
           <img class="store-icon" src="../assets/icon-180.png" alt="">
@@ -73,5 +116,30 @@
   </div>
 </footer>
 
+
+<script>
+// Point each visitor at the build that suits their device. iPadOS reports
+// itself as a Mac, so a touch "Mac" counts as a tablet (desktop build).
+(function () {
+  var ua = navigator.userAgent || "";
+  var touchMac = /Macintosh/.test(ua) && navigator.maxTouchPoints > 1;
+  var ios = /iPhone|iPod/.test(ua);
+  var ipad = /iPad/.test(ua) || touchMac;
+  var android = /Android/.test(ua);
+  var phone = ios || (android && /Mobile/.test(ua));
+  var pick = phone ? "mobile" : "desktop";
+  var os = (ios || ipad) ? "ios" : android ? "android" : "desktop";
+  var card = document.querySelector('[data-build="' + pick + '"]');
+  if (card) {
+    card.classList.add("picked");
+    var tag = document.createElement("span");
+    tag.className = "picked-tag";
+    tag.textContent = "Best for this device";
+    card.insertBefore(tag, card.firstChild);
+  }
+  var tip = document.querySelector('[data-os="' + os + '"]');
+  if (tip) tip.classList.add("picked");
+})();
+</script>
 </body>
 </html>
