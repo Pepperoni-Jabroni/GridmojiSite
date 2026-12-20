@@ -4,7 +4,7 @@
 // Incrementing CACHE_VERSION will kick off the install event and force
 // previously cached resources to be updated from the network.
 /** @type {string} */
-const CACHE_VERSION = '1797737472|3253001271';
+const CACHE_VERSION = '1797742204|7984511511';
 /** @type {string} */
 const CACHE_PREFIX = 'Gridmoji-sw-cache-';
 const CACHE_NAME = CACHE_PREFIX + CACHE_VERSION;
