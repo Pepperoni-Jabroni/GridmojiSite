@@ -151,10 +151,8 @@ section.alt { background: #fff; border-top: 1px solid var(--line); border-bottom
 
 .browser-play h2 { margin: 0 0 8px; }
 .browser-play .sub { margin: 0 0 22px; }
-.build { position: relative; }
-.build-glyph { font-size: 40px; line-height: 1; margin-bottom: 12px; }
-.build.picked { border-color: var(--ink); box-shadow: 0 10px 24px rgba(30, 20, 60, 0.12); }
-.picked-tag { position: absolute; top: 18px; right: 18px; background: var(--ink); color: #fff; font-size: 13px; font-weight: 800; padding: 4px 10px; border-radius: 999px; }
+.play-now { font-size: 21px; padding: 18px 44px; }
+.browser-play .fits { font-size: 16px; margin: 14px 0 0; }
 .install-title { margin: 34px 0 12px; font-size: 20px; }
 .install .card { padding: 20px; }
 .install .card.picked { border-color: var(--ink); }

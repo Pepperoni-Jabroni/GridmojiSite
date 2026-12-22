@@ -43,22 +43,8 @@
       <h2>No download, no account</h2>
       <p class="sub">Gridmoji runs right in your browser. The first visit downloads up to 60 MB; after that it opens instantly and works offline. Add it to your home screen or dock and it opens full screen, like an app.</p>
 
-      <div class="grid two builds">
-        <div class="card store build" data-build="mobile">
-          <span class="build-glyph" aria-hidden="true">📱</span>
-          <p class="kicker">For phones</p>
-          <h2>Phone version</h2>
-          <p>Portrait, made for one thumb. For iPhone and Android.</p>
-          <a class="btn dark" href="mobile_pwa/">Play on phone</a>
-        </div>
-        <div class="card store build" data-build="desktop">
-          <span class="build-glyph" aria-hidden="true">💻</span>
-          <p class="kicker">For computers and tablets</p>
-          <h2>Desktop and tablet version</h2>
-          <p>Uses the whole window on big screens. For Mac, Windows, Linux and iPad.</p>
-          <a class="btn dark" href="desktop_pwa/">Play on computer</a>
-        </div>
-      </div>
+      <a class="btn dark play-now" href="app/">Play now</a>
+      <p class="sub fits">One version for everything: it fits itself to your phone, tablet or computer.</p>
 
       <h3 class="install-title">Add it to your home screen</h3>
       <div class="grid three install">
@@ -118,25 +104,12 @@
 
 
 <script>
-// Point each visitor at the build that suits their device. iPadOS reports
-// itself as a Mac, so a touch "Mac" counts as a tablet (desktop build).
+// Highlight the install steps for this device. iPadOS reports itself as a
+// Mac, so a touch "Mac" counts as an iPad.
 (function () {
   var ua = navigator.userAgent || "";
   var touchMac = /Macintosh/.test(ua) && navigator.maxTouchPoints > 1;
-  var ios = /iPhone|iPod/.test(ua);
-  var ipad = /iPad/.test(ua) || touchMac;
-  var android = /Android/.test(ua);
-  var phone = ios || (android && /Mobile/.test(ua));
-  var pick = phone ? "mobile" : "desktop";
-  var os = (ios || ipad) ? "ios" : android ? "android" : "desktop";
-  var card = document.querySelector('[data-build="' + pick + '"]');
-  if (card) {
-    card.classList.add("picked");
-    var tag = document.createElement("span");
-    tag.className = "picked-tag";
-    tag.textContent = "Best for this device";
-    card.insertBefore(tag, card.firstChild);
-  }
+  var os = (/iPhone|iPod|iPad/.test(ua) || touchMac) ? "ios" : /Android/.test(ua) ? "android" : "desktop";
   var tip = document.querySelector('[data-os="' + os + '"]');
   if (tip) tip.classList.add("picked");
 })();
